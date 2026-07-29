@@ -1,16 +1,315 @@
-body {
-  margin: 0;
-  padding: 2rem;
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
-  color: #1a1a1a;
+/* 六如庵 — The Hut of Six As-Ifs
+   A GeoCities-era personal shrine: tiled backgrounds, table-look borders,
+   Times/Comic Sans stacks, and a marquee built from CSS alone (no <marquee>,
+   no JavaScript). Motion respects prefers-reduced-motion throughout. */
+
+:root {
+  --ink: #f5e9c8;
+  --paper: #2b0033;
+  --panel: #3d0a4d;
+  --gold: #ffd76b;
+  --hot: #ff2e88;
+  --cyan: #3ff0e0;
+  --border: #ffd76b;
 }
 
-main {
-  max-width: 40rem;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 4px 4px, rgb(255 215 107 / 25%) 1px, transparent 1.5px),
+    repeating-linear-gradient(
+      45deg,
+      #33013f,
+      #33013f 12px,
+      #2b0033 12px,
+      #2b0033 24px
+    );
+  background-size:
+    16px 16px,
+    34px 34px;
+  font-family: "Times New Roman", Georgia, serif;
+  line-height: 1.6;
+}
+
+header,
+main,
+footer {
+  max-width: 42rem;
   margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+header {
+  padding-top: 1.5rem;
+}
+
+.banner {
+  border: 4px double var(--border);
+  background: var(--panel);
+  padding: 0.75rem 1rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  color: var(--cyan);
+  font-weight: bold;
+  animation: scroll-left 14s linear infinite;
+  padding-left: 100%;
+}
+
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    padding-left: 0;
+  }
+}
+
+.blink {
+  animation: blink-fade 1.4s steps(2, jump-none) infinite;
+}
+
+@keyframes blink-fade {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
 }
 
 a {
-  color: #0b5fff;
+  color: var(--cyan);
+}
+
+a:visited {
+  color: #b98bd6;
+}
+
+nav[aria-label="Primary"] {
+  margin-top: 1rem;
+  border: 3px ridge var(--border);
+  background: var(--panel);
+  padding: 0.6rem 0.8rem;
+}
+
+nav[aria-label="Primary"] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  justify-content: center;
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  font-size: 0.95rem;
+}
+
+nav[aria-label="Primary"] a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--gold);
+}
+
+nav[aria-label="Primary"] a:hover,
+nav[aria-label="Primary"] a:focus-visible {
+  color: var(--hot);
+  border-bottom-style: solid;
+}
+
+nav[aria-label="Primary"] a[aria-current="page"] {
+  color: var(--hot);
+  border-bottom-style: solid;
+}
+
+main {
+  background: rgb(43 0 51 / 85%);
+  border: 3px groove var(--border);
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem 1.75rem;
+}
+
+h1 {
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--hot);
+  text-align: center;
+  font-size: 1.9rem;
+  margin-top: 0;
+}
+
+h2 {
+  color: var(--cyan);
+  border-bottom: 2px dashed var(--gold);
+  padding-bottom: 0.25rem;
+}
+
+.divider {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  margin: 1.5rem 0;
+}
+
+.hanzi {
+  font-size: 1.15em;
+}
+
+.shrine {
+  border: 2px solid var(--gold);
+  background: rgb(0 0 0 / 25%);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.shrine dt {
+  color: var(--gold);
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  font-weight: bold;
+  margin-top: 0.75rem;
+}
+
+.shrine dt:first-child {
+  margin-top: 0;
+}
+
+.shrine dd {
+  margin-left: 0;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11rem;
+  height: 2.25rem;
+  border: 2px outset var(--gold);
+  background: linear-gradient(180deg, #4d0f5e, #2b0033);
+  color: var(--ink);
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 0 0.4rem;
+}
+
+.counter {
+  font-family: "Courier New", monospace;
+  background: #000;
+  color: #0f0;
+  letter-spacing: 0.2em;
+  padding: 0.3rem 0.6rem;
+  border: 2px inset var(--gold);
+}
+
+.under-construction {
+  --stripe: repeating-linear-gradient(
+    45deg,
+    #ffd76b,
+    #ffd76b 10px,
+    #1a1a1a 10px,
+    #1a1a1a 20px
+  );
+
+  display: grid;
+  grid-template-rows: 0.5rem auto 0.5rem;
+  border: 2px solid #1a1a1a;
+}
+
+.under-construction::before,
+.under-construction::after {
+  content: "";
+  background: var(--stripe);
+}
+
+.under-construction span {
+  background: #1a1a1a;
+  color: #ffd76b;
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.35rem 0.5rem;
+}
+
+.guestbook-entry {
+  border: 2px dashed var(--gold);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  background: rgb(0 0 0 / 20%);
+}
+
+.guestbook-entry .signed {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--cyan);
+  font-style: italic;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  padding-bottom: 2rem;
+}
+
+.ring-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  border: 2px inset var(--gold);
+  padding: 0.6rem 0.9rem;
+  margin: 1.25rem 0;
+  background: var(--panel);
+}
+
+@media (width <= 480px) {
+  header,
+  main,
+  footer {
+    padding-inline: 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .badge {
+    width: 9rem;
+  }
+
+  .ring-nav {
+    flex-direction: column;
+    text-align: center;
+  }
 }
