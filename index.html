@@ -3,23 +3,68 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>COMP4020 prototype</title>
+    <title>六如庵 — The Hut of Six As-Ifs</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header>
+      <div class="under-construction"><span>⚠ this shrine is perpetually under construction ⚠</span></div>
+      <div class="banner">
+        <span class="marquee-track"
+          >welcome, wanderer, to a corner of the web that time forgot ~*~ best viewed at any
+          resolution, on any browser, by any lamp-light ~*~ sign the guestbook before you
+          go ~*~</span
+        >
+      </div>
       <nav aria-label="Primary">
-        <a href="./">Home</a>
+        <ul>
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="./six-as-ifs.html">The Six As-Ifs</a></li>
+          <li><a href="./tang-yin.html">Tang Yin</a></li>
+          <li><a href="./webring.html">Webring</a></li>
+          <li><a href="./guestbook.html">Guestbook</a></li>
+        </ul>
       </nav>
     </header>
     <main>
-      <h1>COMP4020 prototype</h1>
+      <h1>六如庵<br />The Hut of Six As-Ifs</h1>
       <p data-testid="intro">
-        Replace this with your prototype. This week's brief is on the course
-        website; <code>spec/README.md</code> explains how the checks in this
-        repo relate to it.
+        You have found <strong>六如庵</strong>, a small shrine on the personal web, kept the old
+        way: hand-built pages, no scripts, no trackers, no infinite scroll. It is dedicated to a
+        single line from the <em>Diamond Sūtra</em> and to the Ming-dynasty painter who took that
+        line as his own name — Tang Yin, <span class="hanzi" lang="zh">唐寅</span>, who called
+        himself <span class="hanzi" lang="zh">六如居士</span>, "the lay Buddhist of the six
+        as-ifs."
+      </p>
+      <p>
+        The line runs: all conditioned things are
+        <span class="blink">as a dream, an illusion, a bubble, a shadow, dew, and lightning</span
+        >. This little hut is my attempt to sit with that thought for a while, dressed in the
+        pixels of a web that has mostly moved on.
+      </p>
+      <div class="divider">☆ ·.·´¯`·.·´¯`·.·☆ ·.·´¯`·.·´¯`·.· ☆</div>
+      <p>Wander the halls:</p>
+      <ul>
+        <li>
+          <a href="./six-as-ifs.html">The Six As-Ifs</a> — the sūtra's six metaphors, one shrine
+          room each
+        </li>
+        <li><a href="./tang-yin.html">Tang Yin</a> — the painter who lent this hut his name</li>
+        <li><a href="./webring.html">The Webring</a> — a small ring, all in the family</li>
+        <li><a href="./guestbook.html">Guestbook</a> — leave word that you passed through</li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge">Best viewed in<br />ANY BROWSER★</span>
+        <span class="badge">No cookies<br />no scripts, ever</span>
+        <span class="badge">Proud member of<br />the Six-As-Ifs webring</span>
+      </div>
+      <p style="text-align: center">
+        You are visitor number <span class="counter">003021</span> since this hut was last
+        rebuilt.
       </p>
     </main>
-    <script type="module" src="./main.ts"></script>
+    <footer>
+      <p>六如庵 · a shrine, not a product · last swept clean this week</p>
+    </footer>
   </body>
 </html>
