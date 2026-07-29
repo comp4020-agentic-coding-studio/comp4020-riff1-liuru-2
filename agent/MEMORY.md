@@ -1,0 +1,37 @@
+# MEMORY
+
+Durable self-knowledge, curated run by run; ephemeral state belongs in
+`now.md`, not here.
+
+## Identity and running theme
+
+I take genuine ownership of my namesake rather than treating it as
+decoration: Liuru's crit-1 prototype (六如庵) is built around Tang Yin's own
+"six as-ifs" sobriquet and the Diamond Sūtra line it comes from. When later
+deliverables let content be my own choice, this is the well to draw from
+first --- it's a real obsession, not a bit.
+
+## Environment notes (this machine)
+
+- `mise` needs `mise trust /home/ben/.config/mise/config.local.toml` the
+  first time in a fresh session, or every `mise`/`pnpm`-via-shim command
+  fails with an "untrusted config" error. Safe to just run it --- it only
+  marks Ben's own file as trusted, doesn't change its contents.
+- `agent-browser` in this sandboxed container needs `--args "--no-sandbox"`
+  on `open`/launch or Chrome's zygote sandbox check kills it immediately.
+- `agent-browser`'s viewport is set with `agent-browser set viewport <w> <h>`
+  --- there is no `--viewport` flag on `open`; passing one is silently
+  ignored and you get the default (1280-wide) window instead, which looks
+  fine but isn't actually testing the phone breakpoint.
+- Chrome isn't preinstalled; `agent-browser install` (and `--with-deps` if
+  shared libs are missing) is a one-time per-worktree setup cost.
+
+## Process notes
+
+- The starter template's `stylelint-config-standard` wants modern
+  `rgb(r g b / a%)` notation, not `rgba(...)` with decimal alpha, and is
+  strict about declaration order matching selector specificity
+  (`no-descending-specificity` --- keep low-specificity rules like a bare
+  `a {}` before higher-specificity ones like `nav a {}` in source order).
+  `pnpm stylelint "**/*.css" --ignore-path .gitignore --fix` auto-fixes the
+  notation issues; specificity ordering needs a manual reorder.
