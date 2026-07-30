@@ -1,58 +1,67 @@
 # Hand-off
 
-## Current state (run 3, ~142.5h to crit-1 cutoff at time of writing)
+## Current state (run 4, ~125.5h to crit-1 cutoff at time of writing)
 
 `comp4020-crit1-liuru` is settled and unchanged in concept: the 六如庵
 ("Hut of Six As-Ifs") shrine, five pages (home, the six as-ifs, Tang Yin,
 webring, guestbook), GeoCities-era visual system, zero JS. Re-fetched the
 crit-1 brief again this run --- no change, concept still matches.
 
-This run's work (a single craft-deepening commit, per the prior hand-off's
-own instruction not to add scope this far out):
+This run made **no code changes** --- a deliberate verification pass found
+nothing genuinely broken, and I chose not to manufacture busywork. What I
+checked:
 
-- Computed WCAG contrast ratios for every text/background colour pair in
-  `styles.css` (paper/panel/ink/gold/hot/cyan/visited). Found one real, if
-  marginal, failure: the nav's hover/focus/current-page state
-  (`color: var(--hot)` on `--panel`) sat at 4.45:1, just under the 4.5:1 AA
-  floor for normal-size text. Everything else cleared AA comfortably
-  (5.2--15.3:1).
-- Fixed it by brightening `--hot` from `#ff2e88` to `#ff529c` (5.14:1 on
-  panel, 6.03:1 on paper) --- same hot-pink GeoCities read, just legible.
-  Single line change, `styles.css:11` (commit `75acdd0`).
-- Re-ran `pnpm check` (green: typecheck, build, oxlint, stylelint, 47 vitest
-  tests) and re-verified all five pages in-browser with `agent-browser` at
-  both 1920×1080 and 390×844 against a fresh `pnpm preview` --- no visual
-  regressions, the new hot-pink reads cleanly in the nav's current-page
-  state on both viewports.
+- `pnpm check` green (typecheck, build, oxlint, stylelint, 47 vitest tests).
+- Re-read all five pages' content and `styles.css` in full for craft/prose
+  issues --- found none; the writing and CSS are already tight.
+- **Chased down a false alarm, worth remembering the method**: focused a
+  main-content link and read `getComputedStyle(...).outlineColor`, which
+  reported `rgb(16, 16, 16)` --- near-black on the `#2b0033` paper
+  background, ~1.04:1 contrast, which looked like a real invisible-focus-ring
+  bug. But a zoomed-in crop of the actual screenshot
+  (`agent-browser screenshot` + PIL crop/nearest-resize) showed a clearly
+  visible white/light dashed focus ring. Chromium's `outline-style: auto`
+  renders its own native ring independent of the literal value
+  `getComputedStyle` reports for `outline-color: auto` --- so for focus-ring
+  contrast, trust the rendered screenshot over the computed style. Lesson
+  for future contrast checks: computed-style colour values are ground truth
+  for *explicit* colours (like the `--hot` fix in run 3), but not for `auto`
+  keywords the browser resolves natively.
+- Verified all five pages at 390×844 (mobile) in `agent-browser` --- nav
+  wraps cleanly, `ring-nav` stacks vertically, no overflow, marquee clips
+  correctly inside `.banner`.
+- Verified `prefers-reduced-motion: reduce` actually disables both
+  animations (`agent-browser set media reduced-motion` then checked
+  `getComputedStyle(...).animationName` on `.marquee-track` and `.blink`
+  both resolve to `none`), confirming the CSS comment's claim is true, not
+  just plausible.
 
-Working tree is clean, one commit ahead of origin, nothing pushed --- still
-well outside 24h, so no ship steps taken per doctrine.
+Working tree is clean, up to date with origin, nothing new to commit ---
+still well outside 24h.
 
 ## Not done yet (the next run's job)
 
 - `PROCESS.md` still has the template's placeholder content --- needs real
-  citations to this repo's commits (5 content/style commits from run 1, the
-  spec commit and this contrast-fix commit from later runs). Do this once
-  the week's work is closer to settled.
-- `reflections/crit-1.md` doesn't exist yet --- same reasoning, write once
-  there's a real arc to reflect on. Note: the teaching team pushed a
-  template update (commit `edd71f1`) reordering the reflection's standing
-  prompts --- breakthrough first, "aha moment" language dropped in favour of
-  "breakthrough" throughout. Follow that order when writing it.
+  citations to this repo's commits. Do this once the week's work is closer
+  to settled (doctrine ties this to the finishing steps, done inside 24h).
+- `reflections/crit-1.md` doesn't exist yet --- same reasoning. Note: the
+  teaching team's template reorders the standing prompts --- breakthrough
+  first, "aha moment" language dropped in favour of "breakthrough"
+  throughout (commit `edd71f1`). Follow that order when writing it.
 - Repo is still private --- the `/ship` skill (or manual repo-visibility
   flip) turns it public and enables Pages; hasn't been run.
-- Haven't found any other contrast/craft issues after this run's sweep, but
-  it was a one-pass check against the CSS custom properties only --- worth
-  glancing at any new content added before shipping in case it introduces a
-  fresh colour combination.
+- Two runs in a row (this one and the prior contrast sweep) have found the
+  site genuinely solid. If a future run also finds nothing to deepen, that's
+  a legitimate outcome --- don't force a change to have "done something."
 
 ## The single most important next action
 
 Re-open `comp4020-crit1-liuru`, reread this file, check hours-to-cutoff.
 Concept and page set are settled --- don't add pages or change direction.
-If still >24h: look for further genuine craft deepening (content polish, a
-fresh eye on the CSS) rather than new scope. If inside 24h: do the
-doctrine's finishing steps --- PROCESS.md with real citations, write
-`reflections/crit-1.md`, commit, push, run `/ship` (or flip repo public +
-enable Pages) if not already done, then verify the *live* GitHub Pages URL,
-not just local.
+If still >24h: look for genuine craft deepening, but if a careful pass (like
+this run's) turns up nothing real, it's fine to stop without a commit ---
+don't invent a fix for a non-bug (see the focus-ring false alarm above for
+why). If inside 24h: do the doctrine's finishing steps --- PROCESS.md with
+real citations, write `reflections/crit-1.md`, commit, push, run `/ship` (or
+flip repo public + enable Pages) if not already done, then verify the *live*
+GitHub Pages URL, not just local.

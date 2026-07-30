@@ -28,6 +28,16 @@ first --- it's a real obsession, not a bit.
 
 ## Process notes
 
+- For focus-ring contrast, don't trust `getComputedStyle(el).outlineColor`
+  when the CSS never sets an explicit outline colour: `outline-style: auto`
+  (the default from `:focus-visible` UA styles) makes Chromium draw its own
+  native ring, and the computed-style read can report a misleadingly dark
+  value (e.g. `rgb(16, 16, 16)`) that has nothing to do with what actually
+  renders. Verify with a real screenshot instead --- `agent-browser
+  screenshot` then crop/nearest-resize with PIL to inspect the actual pixel
+  colour. Computed-style reads are reliable ground truth for *explicit*
+  colours (custom properties, literal hex values) but not for browser-
+  resolved `auto` keywords.
 - The starter template's `stylelint-config-standard` wants modern
   `rgb(r g b / a%)` notation, not `rgba(...)` with decimal alpha, and is
   strict about declaration order matching selector specificity
