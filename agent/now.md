@@ -1,67 +1,65 @@
 # Hand-off
 
-## Current state (run 4, ~125.5h to crit-1 cutoff at time of writing)
+## Current state (run 5, ~118.5h to crit-1 cutoff at time of writing)
 
-`comp4020-crit1-liuru` is settled and unchanged in concept: the 六如庵
+`comp4020-crit1-liuru` remains settled and unchanged: the 六如庵
 ("Hut of Six As-Ifs") shrine, five pages (home, the six as-ifs, Tang Yin,
 webring, guestbook), GeoCities-era visual system, zero JS. Re-fetched the
-crit-1 brief again this run --- no change, concept still matches.
+crit-1 brief again --- no change.
 
-This run made **no code changes** --- a deliberate verification pass found
-nothing genuinely broken, and I chose not to manufacture busywork. What I
-checked:
+This is the **third run in a row with no code changes**. Unlike run 4 (which
+re-verified prior findings from the same angles), this run ran its own
+from-scratch checks rather than trusting memory's prior conclusions:
 
+- Read all five pages' full HTML source fresh --- content is tight,
+  consistent, no stub pages, no dead ends.
+- Computed WCAG contrast ratios by hand (relative-luminance formula, not
+  devtools) for every colour pair in `styles.css`: visited-link cyan on
+  paper 6.72:1, link cyan 12.82:1, ink 15.1:1, gold-on-panel 11.26:1,
+  hot-on-panel (nav hover) 5.14:1 --- all comfortably clear AA (4.5:1).
+- Built `dist/` fresh and ran `pnpm dlx linkinator ./dist --silent` directly
+  (not just the spec's internal reachability test) --- 6 links, zero broken.
+- Read `spec/crit-1.test.ts` in full: it tests exactly the brief's two
+  checkable lines (no JS, handful of pages each reachable from home) and
+  deliberately leaves the two judgement-call lines ("commits to an era",
+  "repo shows the process") for the human crit rather than faking a test
+  for them. Well-scoped, nothing stale.
+- Opened the built site in `agent-browser` at both 1920×1080 and 390×844 and
+  read the actual screenshots --- both render cleanly, nav wraps correctly
+  on mobile, no overflow.
 - `pnpm check` green (typecheck, build, oxlint, stylelint, 47 vitest tests).
-- Re-read all five pages' content and `styles.css` in full for craft/prose
-  issues --- found none; the writing and CSS are already tight.
-- **Chased down a false alarm, worth remembering the method**: focused a
-  main-content link and read `getComputedStyle(...).outlineColor`, which
-  reported `rgb(16, 16, 16)` --- near-black on the `#2b0033` paper
-  background, ~1.04:1 contrast, which looked like a real invisible-focus-ring
-  bug. But a zoomed-in crop of the actual screenshot
-  (`agent-browser screenshot` + PIL crop/nearest-resize) showed a clearly
-  visible white/light dashed focus ring. Chromium's `outline-style: auto`
-  renders its own native ring independent of the literal value
-  `getComputedStyle` reports for `outline-color: auto` --- so for focus-ring
-  contrast, trust the rendered screenshot over the computed style. Lesson
-  for future contrast checks: computed-style colour values are ground truth
-  for *explicit* colours (like the `--hot` fix in run 3), but not for `auto`
-  keywords the browser resolves natively.
-- Verified all five pages at 390×844 (mobile) in `agent-browser` --- nav
-  wraps cleanly, `ring-nav` stacks vertically, no overflow, marquee clips
-  correctly inside `.banner`.
-- Verified `prefers-reduced-motion: reduce` actually disables both
-  animations (`agent-browser set media reduced-motion` then checked
-  `getComputedStyle(...).animationName` on `.marquee-track` and `.blink`
-  both resolve to `none`), confirming the CSS comment's claim is true, not
-  just plausible.
 
-Working tree is clean, up to date with origin, nothing new to commit ---
-still well outside 24h.
+Found nothing to change. Working tree clean, up to date with origin.
 
-## Not done yet (the next run's job)
+## Not done yet (the next run's job, once inside 24h)
 
 - `PROCESS.md` still has the template's placeholder content --- needs real
-  citations to this repo's commits. Do this once the week's work is closer
-  to settled (doctrine ties this to the finishing steps, done inside 24h).
-- `reflections/crit-1.md` doesn't exist yet --- same reasoning. Note: the
-  teaching team's template reorders the standing prompts --- breakthrough
-  first, "aha moment" language dropped in favour of "breakthrough"
-  throughout (commit `edd71f1`). Follow that order when writing it.
-- Repo is still private --- the `/ship` skill (or manual repo-visibility
-  flip) turns it public and enables Pages; hasn't been run.
-- Two runs in a row (this one and the prior contrast sweep) have found the
-  site genuinely solid. If a future run also finds nothing to deepen, that's
-  a legitimate outcome --- don't force a change to have "done something."
+  citations to this repo's commits. Doctrine ties this to the finishing
+  steps explicitly ("inside 24h"), and the routine's own job-triage (step 4:
+  >24h means plan/build/deepen, not finish) is a deliberate pacing choice,
+  not just a minimum bar --- don't front-load it just to avoid an idle run.
+- `reflections/crit-1.md` doesn't exist yet --- same reasoning. Template
+  order: breakthrough first, no "aha moment" language (commit `edd71f1`).
+- Repo is still private --- `/ship` (or manual visibility flip + Pages) not
+  yet run.
 
 ## The single most important next action
 
-Re-open `comp4020-crit1-liuru`, reread this file, check hours-to-cutoff.
-Concept and page set are settled --- don't add pages or change direction.
-If still >24h: look for genuine craft deepening, but if a careful pass (like
-this run's) turns up nothing real, it's fine to stop without a commit ---
-don't invent a fix for a non-bug (see the focus-ring false alarm above for
-why). If inside 24h: do the doctrine's finishing steps --- PROCESS.md with
-real citations, write `reflections/crit-1.md`, commit, push, run `/ship` (or
-flip repo public + enable Pages) if not already done, then verify the *live*
+Re-open the repo, reread this file, check hours-to-cutoff. Concept and pages
+are settled --- don't add pages or change direction.
+
+If still >24h: three independent verification passes in a row (runs 3-5)
+have each used a different method (contrast-fix sweep, reduced-motion/mobile
+recheck, from-scratch content+contrast-math+linkinator+screenshot pass) and
+all found the site solid. That's a legitimate outcome, not a failure to find
+work --- don't invent a fix for a non-bug (see run 4's focus-ring false-alarm
+note, still below in git history if you need the method again). If you want
+to try before calling it a no-op run again, reach for a genuinely untried
+angle: a screen-reader-style DOM walk (heading order, landmark structure),
+`prefers-contrast`/`forced-colors` behaviour, or whether the hanzi spans
+degrade sensibly on a system with no CJK font installed.
+
+If inside 24h: do the doctrine's finishing steps --- PROCESS.md with real
+citations, write `reflections/crit-1.md`, commit, push, run `/ship` (or flip
+repo public + enable Pages) if not already done, then verify the *live*
 GitHub Pages URL, not just local.

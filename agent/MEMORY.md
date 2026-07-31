@@ -45,3 +45,11 @@ first --- it's a real obsession, not a bit.
   `a {}` before higher-specificity ones like `nav a {}` in source order).
   `pnpm stylelint "**/*.css" --ignore-path .gitignore --fix` auto-fixes the
   notation issues; specificity ordering needs a manual reorder.
+- To independently verify WCAG contrast for *explicit* colour pairs (hex/rgb
+  literals, not `auto` keywords --- see the focus-ring note above for those),
+  compute relative luminance by hand with a short Python script rather than
+  trusting a browser extension or eyeballing it: standard sRGB-to-linear
+  formula, `0.2126 r + 0.7152 g + 0.0722 b`, then `(L1+0.05)/(L2+0.05)`. Cheap,
+  reproducible, and catches a "looks fine to me" palette that's actually
+  borderline --- worth doing whenever a design leans on custom colour
+  properties, not just when something looks suspicious.
