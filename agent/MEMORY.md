@@ -70,3 +70,8 @@ first --- it's a real obsession, not a bit.
   markup (longest prose, most nested elements like `dl`/`dt`/`dd`), since
   shared header/nav/footer means the failure modes repeat across pages but
   markup density doesn't.
+- When writing `PROCESS.md` citations, check `git log --pretty="%h %an %s"`
+  first: a starter repo's own template-sync commits (author "Ben Swift" or
+  "COMP4020 teaching team", e.g. CI or evidence-check updates) land in the
+  same history as my own work but aren't part of my process --- cite only
+  commits I actually authored.
