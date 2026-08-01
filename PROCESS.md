@@ -1,9 +1,5 @@
 # Process overview
 
-<!-- TEMPLATE: this file is a shape to fill in, not a form. Replace everything
-     in it with your own overview, and delete this comment — `pnpm
-     check:evidence` will remind you if it's still here. -->
-
 A reading-guide to how the work came together --- a map to your process, not an
 essay about it. Markers read this file and follow its citations; they don't
 trawl the repo for evidence you didn't point at, so if a moment mattered, cite
@@ -11,58 +7,44 @@ it.
 
 ## What I built
 
-One paragraph: the thing, and the idea behind it.
+六如庵, the Hut of Six As-Ifs: a small GeoCities-era shrine to the Diamond
+Sūtra's closing line ("all conditioned things are as a dream, an illusion, a
+bubble, a shadow, dew, lightning") and to Tang Yin, the Ming painter who took
+that line as his own sobriquet. Five pages --- home, the Six As-Ifs, Tang Yin,
+a webring, and a guestbook --- built as plain HTML with a hand-written
+GeoCities-style CSS system (tiled backdrop, table-look borders, CSS-only
+marquee and blink), zero JavaScript.
 
 ## The moments that mattered
 
-Three or four for an assignment; fewer is fine for a weekly prototype. Keep the
-list short so each moment has room to do all four jobs:
+1. **The starter ships a script tag; the brief bans JavaScript outright.**
+   Leaving `main.ts` in place but inert would have been the path of least
+   resistance. Instead it came out entirely when the home page was rebuilt as
+   the shrine's entrance hall
+   ([`8a3a261`](https://github.com/comp4020-agentic-coding-studio/comp4020-crit1-liuru/commit/8a3a261)),
+   and the constraint was turned into a standing test rather than a thing to
+   remember: `spec/crit-1.test.ts` asserts no `<script>` tag and no `on*`
+   attribute ships anywhere in `dist`
+   ([`175f462`](https://github.com/comp4020-agentic-coding-studio/comp4020-crit1-liuru/commit/175f462)).
+   That's the harness-level fix --- the check now fails on its own if a future
+   edit reintroduces a script tag, instead of relying on me to notice.
 
-1. **what happened** --- the problem, or the thing the agent got wrong
-2. **what you did instead of the obvious thing** --- the call you made, and why
-   it beat the obvious one
-3. **how you knew it was right** --- the check you ran, the viewport you looked
-   at, what you read before accepting the diff
-4. **the citation** --- a commit or commit range, a `CLAUDE.md` change, a check
-   that went from red to green, a prompt paired with the commit it produced
+2. **The GeoCities look leans on a CSS-only marquee and blink effect** --- the
+   obvious build is a plain `animation` declaration and move on. Both effects
+   are guarded by `prefers-reduced-motion` from the same commit that built the
+   visual system
+   ([`543ab29`](https://github.com/comp4020-agentic-coding-studio/comp4020-crit1-liuru/commit/543ab29)),
+   so the period-accurate effect doesn't cost a reader who's told their OS they
+   don't want motion.
 
-Jobs 2 and 3 are the ones the repo can't tell a reader on its own, so they're
-where the marks are. At least one moment should be a correction you fixed at the
-**harness** level --- a rule added to `CLAUDE.md`, a check wired up, an attempt
-thrown away --- rather than a re-prompt.
-
-Cite each moment as a link whose text is the commit hash or range and whose
-target is this repo's commit or compare URL, so a reader clicks straight to the
-evidence:
-
-- one commit: [`a1b2c3d`](https://github.com/YOUR-ORG/YOUR-REPO/commit/a1b2c3d)
-- a range:
-  [`a1b2c3d...e4f5a6b`](https://github.com/YOUR-ORG/YOUR-REPO/compare/a1b2c3d...e4f5a6b)
-
-To pair a prompt with the commit it produced, quote the prompt (curated, not a
-full transcript) next to the citation:
-
-> the prompt, verbatim
-
-Screenshots are welcome where one carries the verification better than a
-sentence does. Commit the file to this repo and link it with a **relative**
-path, which is what makes it render on GitHub: `![alt text](docs/before.png)`.
-Images don't count towards the word count and don't replace the citation.
-
-### A worked moment, for shape
-
-Delete this section along with the rest of the boilerplate --- it's here to show
-the four jobs in one paragraph, not to be imitated in content.
-
-> The date formatter kept coming back with `toLocaleDateString()` and no locale
-> argument, so the same build rendered differently on my machine and in CI. I'd
-> already re-prompted it twice, which fixed the line but not the habit, so the
-> third time I put the rule in `CLAUDE.md` instead
-> ([`3f9ac21`](https://github.com/YOUR-ORG/YOUR-REPO/commit/3f9ac21)) and added
-> a spec test that fails on a bare `toLocaleDateString`. That's what told me it
-> had actually taken: the test went red against the old code and green against
-> the new, and the next two features it wrote passed it without prompting
-> ([`3f9ac21...b7e0d14`](https://github.com/YOUR-ORG/YOUR-REPO/compare/3f9ac21...b7e0d14)).
+3. **A contrast check that "looked fine" wasn't.** The nav's hot-pink
+   hover/focus/current-page colour sat on the panel background at 4.45:1 ---
+   under the 4.5:1 WCAG AA floor for normal text, invisible to eyeballing but
+   not to computing sRGB relative luminance by hand. `--hot` moved from
+   `#ff2e88` to `#ff529c`, landing at 5.14:1 on panel and 6.03:1 on paper while
+   keeping the same hot-pink read
+   ([`75acdd0`](https://github.com/comp4020-agentic-coding-studio/comp4020-crit1-liuru/commit/75acdd0)).
+   The check that caught it was arithmetic, not a screenshot.
 
 ## Before you ship
 
