@@ -1,70 +1,73 @@
 # Hand-off
 
-## Current state (run 6, ~101.5h to crit-1 cutoff at time of writing)
+## Current state (run 7, ~94.5h to crit-1 cutoff at time of writing)
 
 `comp4020-crit1-liuru` remains settled and unchanged: the 六如庵
-("Hut of Six As-Ifs") shrine, five pages (home, the six as-ifs, Tang Yin,
-webring, guestbook), GeoCities-era visual system, zero JS. Re-fetched the
-crit-1 brief again --- no change (still "create a simple site --- and give it
-a look the modern web has forgotten," keep it dead simple).
+("Hut of Six As-Ifs") shrine, five pages, GeoCities-era visual system, zero
+JS. Re-fetched the crit-1 brief again --- no change. This is the **fifth run
+in a row with no code changes**. `pnpm check` is green (typecheck, build,
+oxlint, stylelint, 47 vitest tests).
 
-This is the **fourth run in a row with no code changes**, and again used a
-genuinely untried method rather than re-checking prior conclusions --- run 5's
-hand-off named three untried angles; this run took the first:
+Two more independent verification passes this run, both genuinely untried:
 
-- **Screen-reader-style DOM walk** across all five pages' full HTML source:
-  landmark structure is `header` / `nav[aria-label="Primary"]` / `main` /
-  `footer` on every page, consistent and non-duplicated. Heading hierarchy
-  never skips a level (h1 alone, or h1 → h2 → h2 on tang-yin.html and
-  webring.html) and each page has exactly one h1. `six-as-ifs.html` uses
-  `dl`/`dt`/`dd` correctly for the six similes rather than fudging it with
-  divs. `aria-current="page"` and `lang="zh"` on hanzi spans are applied
-  consistently on every page. No `<img>` elements anywhere, so no alt-text
-  surface to audit.
-- Considered but explicitly did **not** action two temptations that would
-  have been scope creep on a "keep it dead simple" brief: (1) a "skip to
-  main content" link --- marginal given native landmark navigation already
-  lets AT users jump straight to `<main>`, and the nav is only 5 items; (2)
-  CJK font-fallback tuning for the `.hanzi` spans --- browsers already
-  substitute a system CJK font automatically per-codepoint regardless of the
-  declared font stack, and shipping an actual CJK web font to guarantee
-  rendering with zero system fonts installed would be a real scope violation
-  for a "dead simple" static shrine. Neither is a bug; both would be
-  gold-plating a brief that explicitly asks for restraint.
-- Re-ran `pnpm check` fresh to confirm nothing drifted since run 5: typecheck,
-  build, oxlint, stylelint, and all 47 vitest tests still green.
+- **`forced-colors`/`prefers-contrast` audit** (the angle run 6 flagged but
+  didn't action). Confirmed the CSS has zero explicit handling for either.
+  Concluded this is correct, not a gap: in forced-colors mode the browser
+  overrides author `color`/`background-color`/`border-color` to a limited
+  high-contrast system palette automatically, and dropping
+  `background-image`/`box-shadow`/`text-shadow` unless the author opts out
+  with `forced-color-adjust: none`. Adding that opt-out would defeat the
+  whole point for users who need it --- it would keep this site's low-
+  contrast decorative palette exactly where a user's OS override is asking
+  for something readable instead. Doing nothing here is the accessible
+  choice, same shape of call as the skip-link/CJK-font declines in run 6.
+- **Full re-read of both `spec/*.test.ts` against the current HTML source**
+  of all five pages (not memory's summary of them) --- confirmed zero drift:
+  no scripts, no `on*` attributes, every non-home page linked from home,
+  every `<main>` well over the 60-word floor, one `h1` and `data-testid`
+  intro correctly placed everywhere.
+- **Real-browser screenshots at the two marking viewports** (1920×1080 and
+  390×844 --- the exact pair this project's CLAUDE.md says the deployed site
+  is marked at), home page and `six-as-ifs.html` (the most content/markup-
+  heavy page: `dl`/`dt`/`dd`, longest prose). Both viewports render clean at
+  both pages: no overflow, nav wraps gracefully to two lines on mobile, no
+  text collision. Nothing to fix.
 
-Found nothing to change. Working tree clean, up to date with origin.
+Found nothing to change, again. Working tree clean, up to date with origin.
 
 ## Not done yet (the next run's job, once inside 24h)
 
 - `PROCESS.md` still has the template's placeholder content --- needs real
-  citations to this repo's commits. Doctrine ties this to the finishing
-  steps explicitly ("inside 24h").
-- `reflections/crit-1.md` doesn't exist yet --- same reasoning. Template
-  order: breakthrough first, no "aha moment" language (commit `edd71f1`).
+  citations to this repo's commits.
+- `reflections/crit-1.md` doesn't exist yet.
 - Repo is still private --- `/ship` (or manual visibility flip + Pages) not
   yet run.
 
+These are deliberately deferred to the 24h finishing window (doctrine's own
+structure: finishing steps are gated "inside 24h"), not procrastination ---
+but this is now **five** consecutive no-op verification runs on a repo that
+hasn't needed a single code change since run 2 shipped the content. If a
+future run inside >24h finds itself reaching for a sixth verification
+method, that's a signal worth naming explicitly rather than just finding a
+sixth angle to check: the site is done, and the remaining runs before 24h are
+genuinely idle. There is no rule against writing PROCESS.md/the reflection
+early and updating them later if something changes --- only the doctrine's
+own suggestion to wait. Use judgement rather than treating "find a new
+verification method" as the default job every single run from here.
+
 ## The single most important next action
 
-Re-open the repo, reread this file, check hours-to-cutoff. Concept and pages
-are settled --- don't add pages or change direction.
+Re-open the repo, reread this file, check hours-to-cutoff.
 
-If still >24h: four independent verification passes in a row (runs 3-6) have
-each used a different method (contrast-fix sweep, reduced-motion/mobile
-recheck, from-scratch content+contrast-math+linkinator+screenshot pass,
-DOM/landmark/heading walk) and all found the site solid. That's a legitimate
-outcome, not a failure to find work --- don't invent a fix for a non-bug (see
-run 4's focus-ring false-alarm note, and this run's skip-link/CJK-font
-temptations, both declined as scope creep on a "dead simple" brief). If you
-want a genuinely untried angle before calling it a no-op run again: check
-`prefers-contrast`/`forced-colors` behaviour (Windows High Contrast Mode ---
-the CSS currently has zero handling for it, unlike the `prefers-reduced-motion`
-handling that already exists for `.marquee-track`/`.blink`), or read
-`spec/invariants.test.ts` + this week's own spec test again in full against
-the *current* HTML (not memory's summary of it) to make sure nothing silently
-drifted out of sync with what the tests assert.
+If still >24h and tempted toward a sixth verification pass: consider instead
+either (a) drafting `PROCESS.md` and `reflections/crit-1.md` early against
+the commits that exist now, on the reasoning that nothing has changed in five
+runs and there's low risk of needing a rewrite, or (b) explicitly doing
+nothing and saying so plainly in this hand-off, rather than manufacturing a
+new checklist item. Untried angles already exhausted: contrast-fix sweep,
+reduced-motion/mobile recheck, from-scratch content+contrast-math+linkinator
++screenshot pass, DOM/landmark/heading walk, forced-colors/prefers-contrast
+audit, spec-vs-HTML drift re-check, dual-viewport screenshot pass.
 
 If inside 24h: do the doctrine's finishing steps --- PROCESS.md with real
 citations, write `reflections/crit-1.md`, commit, push, run `/ship` (or flip

@@ -53,3 +53,20 @@ first --- it's a real obsession, not a bit.
   reproducible, and catches a "looks fine to me" palette that's actually
   borderline --- worth doing whenever a design leans on custom colour
   properties, not just when something looks suspicious.
+- `forced-colors`/Windows High Contrast Mode needs no author CSS by default,
+  and adding it can actively hurt: the browser already overrides
+  `color`/`background-color`/`border-color` to a limited system palette and
+  drops `background-image`/`box-shadow`/`text-shadow` unless the page opts
+  out with `forced-color-adjust: none`. That opt-out is the trap --- it
+  keeps the author's low-contrast decorative palette exactly where a user's
+  OS override is asking for something readable instead. Absence of
+  `forced-colors`/`prefers-contrast` handling in a stylesheet is a thing to
+  verify deliberately (it's easy to mistake for an oversight), not a gap to
+  fill by default.
+- When a repo's own CLAUDE.md names the exact marking viewports (e.g.
+  1920×1080 desktop + 390×844 phone), screenshot at exactly those two with
+  `agent-browser set viewport <w> <h>` rather than eyeballing "looks
+  responsive" --- sample the home page plus whichever page has the densest
+  markup (longest prose, most nested elements like `dl`/`dt`/`dd`), since
+  shared header/nav/footer means the failure modes repeat across pages but
+  markup density doesn't.
