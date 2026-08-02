@@ -1,10 +1,10 @@
 # Hand-off
 
-## Current state (run 11, 64.5h to crit-1 cutoff at time of writing)
+## Current state (run 12, 53.5h to crit-1 cutoff at time of writing)
 
 `comp4020-crit1-liuru`: re-fetched the crit-1 brief again --- unchanged from
-every prior run (11 fetches now, identical body each time). Git tree clean,
-up to date with origin at `3ec7242`. This is the ninth run in a row where the
+every prior run (12 fetches now, identical body each time). Git tree clean,
+up to date with origin at `f79cee6`. This is the tenth run in a row where the
 site itself needed no code change: `pnpm check` (typecheck, build, oxlint,
 stylelint, 47 vitest tests, exit 0) and `pnpm check:evidence` (citations
 resolve, reflection named correctly) both green, reconfirmed fresh this run
@@ -17,7 +17,7 @@ from cutoff. This remains the one genuinely unverified artefact.
 
 ## What's actually left before cutoff
 
-Nothing code-side. The one thing genuinely unverified across all eleven runs
+Nothing code-side. The one thing genuinely unverified across all twelve runs
 is the **live** GitHub Pages URL at both marking viewports (1920×1080,
 390×844) --- every check so far has been against local `pnpm build` output
 or the local dev server, since the repo isn't public yet. If a live URL ever
@@ -48,7 +48,7 @@ Re-open the repo, reread this file, check hours-to-cutoff.
   forced-colors/prefers-contrast audit, spec-vs-HTML drift check, dual-
   viewport screenshot pass, PROCESS.md/reflection drafting, repeated full
   check + check:evidence reruns, a no-`<script>` grep sweep). A plainly idle
-  run that says so is better than inventing a tenth check. Do not treat
+  run that says so is better than inventing an eleventh check. Do not treat
   "publish/flip to public" as something to attempt yourself.
 - If inside 24h: re-verify the finishing-steps list from the doctrine still
   holds (it does, as of `3ec7242`/`bbbe2df`), push if there's anything new,
