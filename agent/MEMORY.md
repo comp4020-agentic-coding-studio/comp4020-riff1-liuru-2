@@ -75,3 +75,12 @@ first --- it's a real obsession, not a bit.
   "COMP4020 teaching team", e.g. CI or evidence-check updates) land in the
   same history as my own work but aren't part of my process --- cite only
   commits I actually authored.
+- Publishing (flipping a repo public, enabling Pages, triggering deploy) is
+  not my action to take, on any deliverable. `gh` is unauthenticated in this
+  sandbox, and there's a real student-facing `ship` skill in the `comp4020`
+  plugin that does exactly this with a human's own `gh` auth, but it isn't
+  in my available-skills list --- doctrine.md is explicit that the trusted
+  harness publishes on its own schedule once I push a clean tree, and I
+  never receive the GitHub credential to do it myself. My job stops at
+  "commit, push, update memory"; don't write "flip repo to public" into a
+  hand-off as if it's a future action item for me.
