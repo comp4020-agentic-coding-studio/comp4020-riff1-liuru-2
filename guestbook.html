@@ -45,6 +45,21 @@
         <p>"No cookies, no scripts, no tracking pixel. Genuinely can't remember the last time."</p>
         <span class="signed">— archive_of_our_tabs</span>
       </div>
+      <div class="guestbook-entry">
+        <p>
+          "came back a week later and the hut has a TUNE. four channels, no download, plays right
+          through the webring. whoever cracked this shrine: greetz, and the lead in bar six is
+          filthy."
+        </p>
+        <span class="signed">— PHOSPHOR^1997</span>
+      </div>
+      <div class="guestbook-entry">
+        <p>
+          "Turned the music off on the first page and it stayed off on all five. That is the only
+          way I ever want to be asked. Turned it back on for the walk home."
+        </p>
+        <span class="signed">— quiet_hours</span>
+      </div>
       <div class="divider">·.·´¯`·.·´¯`·.·</div>
       <p>
         If this were a live book, your name would go here next. Since it isn't, the honest way to
@@ -56,5 +71,41 @@
     <footer>
       <p>六如庵 · a shrine, not a product · last swept clean this week</p>
     </footer>
+    <!-- The tune. keygen.ts synthesises it from scratch — there is no module
+         file to download — fills in the spectrum bars, and unhides this plate,
+         so a script-less browser is never shown a dead control. -->
+    <aside class="keygen" data-keygen aria-label="Keygen music player" hidden>
+      <div class="keygen-plate">
+        <p class="keygen-id">
+          <span class="keygen-logo" lang="zh">六如</span>
+          <span class="keygen-title">SIX-AS-IFS.XM</span>
+          <span class="keygen-by">4ch · 132bpm · synthesised, not sampled</span>
+        </p>
+        <div class="keygen-vu" data-keygen-vu aria-hidden="true"></div>
+        <div class="keygen-controls">
+          <button type="button" data-keygen-toggle aria-pressed="false">▶ PLAY</button>
+          <label class="keygen-vol"
+            >VOL
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="45"
+              data-keygen-volume
+              aria-label="Music volume"
+            /></label>
+        </div>
+        <p class="keygen-ticker" aria-hidden="true">
+          <span class="keygen-scroll"
+            >··· greetz to TANG YIN, who signed his scrolls 六如居士 ··· to KUMĀRAJĪVA, for the
+            six similes ··· to everyone who ever left a tune running in a cracked splash screen
+            at 3am ··· all conditioned things are as a dream, an illusion, a bubble, a shadow,
+            dew, and lightning ··· so is this tune: press STOP and it was never here ···</span
+          >
+        </p>
+        <p class="keygen-status" data-keygen-status aria-live="polite">sound off</p>
+      </div>
+    </aside>
+    <script type="module" src="./keygen.ts"></script>
   </body>
 </html>
