@@ -7,19 +7,20 @@ import { describe, expect, it } from "vitest";
 // invariants in invariants.test.ts. Source:
 // https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/api/crits/01-forgotten-web.json
 //
-//   - "built with plain HTML and CSS, no JavaScript"  <- DROPPED by the riff
 //   - "it is a real site — a handful of pages of readable content, each
 //     reachable from the home page"                   <- still held, still tested
 //
-// The no-JavaScript line was the load-bearing constraint of the prototype, and
-// this file was the sensor that made it self-enforcing: it asserted no script
-// tag and no .js file anywhere in dist. The riff ships exactly one script — an
-// error chime on every navigation — so that whole describe block is gone, on
-// purpose. The links are still plain hrefs, so the site still works with the
-// script blocked; it just stops making noise.
-//
 // The rest of the spec's lines ("the look commits to a web era", "the repo
 // shows the process") are for a person to judge at the crit, not a test.
+//
+// The riff drops crit-1's "no JavaScript" line, which was the load-bearing
+// constraint of the prototype — and this file was the sensor that made it
+// self-enforcing, asserting no shipped .js, no <script> tags and no inline
+// handlers. Those tests are gone, so scripts are allowed anywhere on the site
+// and nothing else in the harness gates JS. What the riff spends that on is
+// one script: an error chime on every navigation. The links are still plain
+// hrefs, so the site still works with the script blocked; it just stops
+// making noise.
 const DIST = resolve("dist");
 
 function htmlFiles(dir: string = DIST): string[] {
