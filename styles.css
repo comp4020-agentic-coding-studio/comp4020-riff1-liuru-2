@@ -149,6 +149,35 @@ nav[aria-label="Primary"] a[aria-current="page"] {
   border-bottom-style: solid;
 }
 
+/* The switch that turns the error chime off. Injected by navigation-chime.ts
+   rather than written into the markup, so a visitor without JavaScript never
+   sees a control that can't do anything. Latched (sound on) reads as a pressed
+   XP toolbar button; the state is carried by the label text, not by colour. */
+.sound-toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.6rem;
+}
+
+.sound-btn {
+  border: 2px outset var(--gold);
+  background: linear-gradient(180deg, #4d0f5e, #2b0033);
+  padding: 0.3rem 0.9rem;
+  color: var(--ink);
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.sound-btn:hover,
+.sound-btn:focus-visible {
+  color: var(--gold);
+}
+
+.sound-btn[aria-pressed="true"] {
+  border-style: inset;
+}
+
 main {
   background: rgb(43 0 51 / 85%);
   border: 3px groove var(--border);
