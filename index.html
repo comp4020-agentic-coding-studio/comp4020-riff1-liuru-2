@@ -7,7 +7,19 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="disc-loader" data-disc-loader aria-hidden="true">
+      <div class="disc"></div>
+      <div class="loading-bar"><span></span></div>
+      <p data-loader-label>reading 六如庵.exe from disc…</p>
+    </div>
+    <div class="orbs" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
     <header>
+      <div class="titlebar">
+        <span aria-hidden="true">💿</span> LIURU.EXE — 六如庵 Multimedia Shrine
+        <span class="lights" aria-hidden="true"><span></span><span></span><span></span></span>
+      </div>
       <div class="banner">
         <span class="marquee-track"
           >welcome, wanderer, to a corner of the web that time forgot ~*~ best viewed at any
@@ -17,11 +29,31 @@
       </div>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="./" aria-current="page">Home</a></li>
-          <li><a href="./six-as-ifs.html">The Six As-Ifs</a></li>
-          <li><a href="./tang-yin.html">Tang Yin</a></li>
-          <li><a href="./webring.html">Webring</a></li>
-          <li><a href="./guestbook.html">Guestbook</a></li>
+          <li>
+            <a href="./" aria-current="page" data-disc-name="the entrance hall"
+              ><span class="icon" aria-hidden="true">🕯️</span>Home</a
+            >
+          </li>
+          <li>
+            <a href="./six-as-ifs.html" data-disc-name="the six as-ifs"
+              ><span class="icon" aria-hidden="true">💭</span>The Six As-Ifs</a
+            >
+          </li>
+          <li>
+            <a href="./tang-yin.html" data-disc-name="Tang Yin"
+              ><span class="icon" aria-hidden="true">🖌️</span>Tang Yin</a
+            >
+          </li>
+          <li>
+            <a href="./webring.html" data-disc-name="the webring"
+              ><span class="icon" aria-hidden="true">🔗</span>Webring</a
+            >
+          </li>
+          <li>
+            <a href="./guestbook.html" data-disc-name="the guestbook"
+              ><span class="icon" aria-hidden="true">📖</span>Guestbook</a
+            >
+          </li>
         </ul>
       </nav>
     </header>
@@ -65,5 +97,6 @@
     <footer>
       <p>六如庵 · a shrine, not a product · last swept clean this week</p>
     </footer>
+    <script type="module" src="./app.ts"></script>
   </body>
 </html>
