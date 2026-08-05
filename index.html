@@ -30,7 +30,8 @@
       <h1>六如庵<br />The Hut of Six As-Ifs</h1>
       <p data-testid="intro">
         You have found <strong>六如庵</strong>, a small shrine on the personal web, kept the old
-        way: hand-built pages, no scripts, no trackers, no infinite scroll. It is dedicated to a
+        way: hand-built pages, no analytics, no infinite scroll, and exactly one tracker — the
+        good kind, four channels of it, playing at the foot of the page. It is dedicated to a
         single line from the <em>Diamond Sūtra</em> and to the Ming-dynasty painter who took that
         line as his own name — Tang Yin, <span class="hanzi" lang="zh">唐寅</span>, who called
         himself <span class="hanzi" lang="zh">六如居士</span>, "the lay Buddhist of the six
@@ -55,7 +56,7 @@
       </ul>
       <div class="badge-row">
         <span class="badge">Best viewed in<br />ANY BROWSER★</span>
-        <span class="badge">No cookies<br />no scripts, ever</span>
+        <span class="badge">No cookies · one script<br />and it only makes music</span>
         <span class="badge">Proud member of<br />the Six-As-Ifs webring</span>
       </div>
       <p style="text-align: center">
@@ -66,5 +67,41 @@
     <footer>
       <p>六如庵 · a shrine, not a product · last swept clean this week</p>
     </footer>
+    <!-- The tune. keygen.ts synthesises it from scratch — there is no module
+         file to download — fills in the spectrum bars, and unhides this plate,
+         so a script-less browser is never shown a dead control. -->
+    <aside class="keygen" data-keygen aria-label="Keygen music player" hidden>
+      <div class="keygen-plate">
+        <p class="keygen-id">
+          <span class="keygen-logo" lang="zh">六如</span>
+          <span class="keygen-title">SIX-AS-IFS.XM</span>
+          <span class="keygen-by">4ch · 132bpm · synthesised, not sampled</span>
+        </p>
+        <div class="keygen-vu" data-keygen-vu aria-hidden="true"></div>
+        <div class="keygen-controls">
+          <button type="button" data-keygen-toggle aria-pressed="false">▶ PLAY</button>
+          <label class="keygen-vol"
+            >VOL
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="45"
+              data-keygen-volume
+              aria-label="Music volume"
+            /></label>
+        </div>
+        <p class="keygen-ticker" aria-hidden="true">
+          <span class="keygen-scroll"
+            >··· greetz to TANG YIN, who signed his scrolls 六如居士 ··· to KUMĀRAJĪVA, for the
+            six similes ··· to everyone who ever left a tune running in a cracked splash screen
+            at 3am ··· all conditioned things are as a dream, an illusion, a bubble, a shadow,
+            dew, and lightning ··· so is this tune: press STOP and it was never here ···</span
+          >
+        </p>
+        <p class="keygen-status" data-keygen-status aria-live="polite">sound off</p>
+      </div>
+    </aside>
+    <script type="module" src="./keygen.ts"></script>
   </body>
 </html>

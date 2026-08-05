@@ -36,6 +36,10 @@ body {
     34px 34px;
   font-family: "Times New Roman", Georgia, serif;
   line-height: 1.6;
+
+  /* Clearance for the keygen plate, which is fixed to the bottom of every
+     page (see SIX-AS-IFS.XM at the end of this file). */
+  padding-bottom: 5.5rem;
 }
 
 header,
@@ -311,5 +315,219 @@ footer {
   .ring-nav {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* ── SIX-AS-IFS.XM ────────────────────────────────────────────────────────
+   The keygen plate: the one place on this shrine that admits it runs a
+   script. Black glass, phosphor green, a spectrum read off the live audio
+   graph, and a scrolltext of greetz. Fixed to the bottom of every page,
+   because that is where the tune lives while you read. */
+
+.keygen {
+  --phos: #3dff9e;
+  --phos-dim: #2f9c66;
+
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  border-top: 3px ridge var(--gold);
+  background: linear-gradient(180deg, #14001b, #000 70%);
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  color: var(--phos);
+  box-shadow: 0 -6px 18px rgb(0 0 0 / 55%);
+}
+
+.keygen-plate {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.45rem 0.75rem 0.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "id vu controls"
+    "ticker ticker ticker";
+  align-items: center;
+  gap: 0.3rem 0.75rem;
+}
+
+.keygen-id {
+  grid-area: id;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.keygen-logo {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--gold);
+  text-shadow: 1px 1px 0 var(--hot);
+}
+
+.keygen-title {
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.keygen-by {
+  color: var(--phos-dim);
+}
+
+/* The spectrum. Every bar is scaled from the analyser, so what you watch is
+   the actual tune, not a canned animation. */
+.keygen-vu {
+  grid-area: vu;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 1.4rem;
+  min-width: 4rem;
+}
+
+.keygen-vu i {
+  flex: 1 1 0;
+  max-width: 6px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--hot), var(--gold) 45%, var(--phos));
+  transform: scaleY(0.05);
+  transform-origin: bottom;
+  transition: transform 60ms linear;
+}
+
+.keygen-controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.keygen button {
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  color: #14001b;
+  background: linear-gradient(180deg, var(--gold), #c99a1f);
+  border: 2px outset var(--gold);
+  padding: 0.2rem 0.55rem;
+  min-width: 5.5rem;
+  cursor: pointer;
+}
+
+.keygen button:hover {
+  background: linear-gradient(180deg, var(--hot), #b8306a);
+  color: #fff;
+}
+
+.keygen button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.keygen-vol {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--phos-dim);
+}
+
+.keygen-vol input {
+  width: 4.5rem;
+  accent-color: var(--phos);
+}
+
+/* The bottom row holds two things that want the same space: the greetz
+   scrolltext, and the player's status. The status takes over while the plate
+   is hovered or focused, so the greetz keep rolling the rest of the time. */
+.keygen-ticker {
+  grid-area: ticker;
+  margin: 0;
+  overflow: hidden;
+  border-top: 1px solid #2b0033;
+  padding-top: 0.25rem;
+  white-space: nowrap;
+}
+
+.keygen-scroll {
+  display: inline-block;
+  padding-left: 100%;
+  animation: keygen-scroll 38s linear infinite;
+}
+
+.keygen-playing .keygen-scroll {
+  color: var(--cyan);
+}
+
+@keyframes keygen-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.keygen-status {
+  grid-area: ticker;
+  margin: 0;
+  padding-top: 0.25rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--gold);
+  display: none;
+}
+
+.keygen:hover .keygen-status,
+.keygen:focus-within .keygen-status {
+  display: block;
+}
+
+.keygen:hover .keygen-ticker,
+.keygen:focus-within .keygen-ticker {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keygen-scroll {
+    animation: none;
+    padding-left: 0;
+  }
+
+  .keygen-vu i {
+    transition: none;
+    transform: scaleY(0.35);
+  }
+}
+
+@media (width <= 480px) {
+  .keygen-plate {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "id vu"
+      "controls controls"
+      "ticker ticker";
+    padding-inline: 0.6rem;
+  }
+
+  .keygen-by {
+    display: none;
+  }
+
+  .keygen-controls {
+    justify-content: space-between;
+  }
+
+  .keygen-vol input {
+    width: 7rem;
+  }
+
+  body {
+    padding-bottom: 8rem;
   }
 }
