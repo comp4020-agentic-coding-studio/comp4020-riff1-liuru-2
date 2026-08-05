@@ -7,12 +7,15 @@ import { describe, expect, it } from "vitest";
 // invariants in invariants.test.ts. Source:
 // https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/api/crits/01-forgotten-web.json
 //
-//   - "built with plain HTML and CSS, no JavaScript"
 //   - "it is a real site — a handful of pages of readable content, each
 //     reachable from the home page"
 //
 // The rest of the spec's lines ("the look commits to a web era", "the repo
 // shows the process") are for a person to judge at the crit, not a test.
+//
+// The riff drops crit-1's "no JavaScript" line: the tests that enforced it
+// (no shipped .js, no <script> tags, no inline handlers) are gone, so scripts
+// are allowed anywhere on the site. Nothing else in the harness gates JS.
 const DIST = resolve("dist");
 
 function htmlFiles(dir: string = DIST): string[] {
@@ -23,41 +26,10 @@ function htmlFiles(dir: string = DIST): string[] {
   });
 }
 
-function allFiles(dir: string = DIST): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) return allFiles(path);
-    return [path];
-  });
-}
-
 const pages = htmlFiles().map((path) => ({
   name: relative(DIST, path),
   doc: new JSDOM(readFileSync(path, "utf8")).window.document,
 }));
-
-describe("crit-1: no JavaScript", () => {
-  it("ships no .js files", () => {
-    const scripts = allFiles().filter((path) => /\.m?js$/.test(path));
-    expect(scripts).toEqual([]);
-  });
-
-  for (const { name, doc } of pages) {
-    it(`${name} has no <script> tags`, () => {
-      expect(doc.querySelectorAll("script").length).toBe(0);
-    });
-
-    it(`${name} has no inline event handlers`, () => {
-      for (const el of doc.querySelectorAll("*")) {
-        for (const attr of el.getAttributeNames()) {
-          expect(attr.startsWith("on"), `${name}: <${el.tagName.toLowerCase()} ${attr}>`).toBe(
-            false,
-          );
-        }
-      }
-    });
-  }
-});
 
 describe("crit-1: a handful of pages, each reachable from home", () => {
   it("ships a handful of pages — more than a stub, not a sprawl", () => {
